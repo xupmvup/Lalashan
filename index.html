@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>拉拉山三天兩夜｜森林秘境與追星之旅</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans TC & Zen Maru Gothic for warm storybook feel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Zen Maru Gothic"', '"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FAF6EE',
+            paper: '#FFFDF9',
+            sage: {
+              50: '#F2F7F3',
+              100: '#E1ECE3',
+              200: '#C4DAC8',
+              500: '#5C8D69',
+              600: '#467252',
+              700: '#35593F',
+              800: '#27422F',
+            },
+            peach: {
+              100: '#FDE8E1',
+              200: '#FBD0C2',
+              400: '#F59376',
+              500: '#EC7452',
+              600: '#D65A38',
+            },
+            wood: {
+              600: '#8C6239',
+              700: '#6E4B2A',
+              800: '#4F351C',
+            },
+            starlight: {
+              800: '#1D2B44',
+              900: '#121B2E',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF6EE;
+      background-image: radial-gradient(#DCE5DC 1.2px, transparent 1.2px);
+      background-size: 24px 24px;
+      color: #2D3A30;
+      overflow-x: hidden;
+    }
+
+    /* Custom Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) translateX(0px); }
+      50% { transform: translateY(-8px) translateX(6px); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) translateX(0px); }
+      50% { transform: translateY(6px) translateX(-8px); }
+    }
+    @keyframes sway {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -40; }
+    }
+    @keyframes steamRise {
+      0% { opacity: 0; transform: translateY(4px) scale(0.9); }
+      50% { opacity: 0.7; }
+      100% { opacity: 0; transform: translateY(-14px) scale(1.15); }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(16px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes carDrive {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2px); }
+    }
+
+    .animate-float-slow { animation: floatSlow 6s ease-in-out infinite; }
+    .animate-float-reverse { animation: floatReverse 7s ease-in-out infinite; }
+    .animate-sway { transform-origin: bottom center; animation: sway 4.5s ease-in-out infinite; }
+    .animate-twinkle { animation: twinkle 2.8s ease-in-out infinite; }
+    .animate-twinkle-delay { animation: twinkle 3.4s ease-in-out 1.2s infinite; }
+    .animate-dash { animation: dashFlow 2.2s linear infinite; }
+    .animate-steam { animation: steamRise 3s ease-out infinite; }
+    .animate-steam-delay { animation: steamRise 3s ease-out 1.4s infinite; }
+    .animate-car { animation: carDrive 0.6s ease-in-out infinite; }
+
+    .card-enter {
+      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Timeline dashed connector */
+    .timeline-line {
+      background-image: linear-gradient(to bottom, #84A98C 55%, rgba(255,255,255,0) 0%);
+      background-position: right;
+      background-size: 3px 14px;
+      background-repeat: repeat-y;
+    }
+
+    /* Hide scrollbar for clean horizontal tab scrolling on small screens */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="antialiased selection:bg-peach-200 selection:text-wood-800">
+
+  <!-- Toast Notification (Replaces alert) -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-4">
+    <div class="bg-sage-800 text-white px-5 py-3 rounded-full shadow-xl flex items-center gap-2.5 text-sm font-bold border border-sage-600">
+      <i class="fa-solid fa-circle-check text-peach-400"></i>
+      <span id="toast-msg">已複製到剪貼簿！</span>
+    </div>
+  </div>
+
+  <!-- Top Navigation & Hero Banner -->
+  <header class="relative overflow-hidden bg-gradient-to-b from-sage-100 via-cream to-cream pt-6 pb-4 px-4 sm:px-6 border-b border-sage-200/70">
+    <!-- Decorative floating SVG leaves & clouds -->
+    <svg class="absolute top-3 left-4 w-20 h-12 text-white/80 animate-float-slow pointer-events-none" viewBox="0 0 100 50" fill="currentColor">
+      <path d="M25,40 Q10,40 10,28 Q10,16 24,16 Q29,6 44,6 Q60,6 64,18 Q78,18 78,29 Q78,40 62,40 Z"/>
+    </svg>
+    <svg class="absolute top-6 right-6 w-24 h-14 text-white/70 animate-float-reverse pointer-events-none" viewBox="0 0 100 50" fill="currentColor">
+      <path d="M25,40 Q10,40 10,28 Q10,16 24,16 Q29,6 44,6 Q60,6 64,18 Q78,18 78,29 Q78,40 62,40 Z"/>
+    </svg>
+
+    <div class="max-w-4xl mx-auto relative z-10">
+      <!-- Top Badge & Quick Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="inline-flex items-center gap-2 bg-paper/90 backdrop-blur px-3.5 py-1.5 rounded-full shadow-sm border border-sage-200 text-xs sm:text-sm font-bold text-sage-700">
+          <span class="w-2.5 h-2.5 rounded-full bg-peach-500 animate-pulse"></span>
+          <span>2026 / 12 / 12 (六) — 12 / 14 (一)</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="openBookingModal()" class="inline-flex items-center gap-1.5 bg-peach-500 hover:bg-peach-600 active:scale-95 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-full shadow-md transition cursor-pointer">
+            <i class="fa-solid fa-ticket"></i>
+            <span>後慈湖入園憑證</span>
+          </button>
+          <button onclick="openPackingModal()" class="inline-flex items-center gap-1.5 bg-wood-700 hover:bg-wood-800 active:scale-95 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-full shadow-md transition cursor-pointer">
+            <span>🎒</span>
+            <span>行李清單</span>
+            <span id="header-pack-badge" class="bg-peach-400 text-wood-800 text-[11px] font-black px-2 py-0.5 rounded-full">0/24</span>
+          </button>
+          <button onclick="openLinksModal()" class="inline-flex items-center gap-1.5 bg-paper hover:bg-sage-50 active:scale-95 text-sage-800 text-xs sm:text-sm font-bold px-3.5 py-2 rounded-full shadow-sm border border-sage-200 transition cursor-pointer">
+            <i class="fa-solid fa-compass text-sage-600"></i>
+            <span class="hidden sm:inline">景點與地圖連結</span>
+            <span class="sm:hidden">連結</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Title & Progress Tracker -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <p class="text-sage-600 font-bold text-sm tracking-wider mb-1">🌲 桃園大溪 × 復興山林小旅行</p>
+          <h1 class="text-2xl sm:text-4xl font-black text-sage-800 tracking-tight leading-tight">
+            拉拉山三天兩夜 <span class="text-peach-500">圖文動畫手帳</span>
+          </h1>
+          <p class="text-sage-700/85 text-sm sm:text-base mt-1.5">
+            秘境步道、水蜜桃冰沙、巨木森林浴、高山追星與老茶廠慢時光 ✨
+          </p>
+        </div>
+
+        <!-- Interactive Journey Progress Pill -->
+        <div class="bg-paper rounded-2xl p-3 shadow-sm border border-sage-200/80 min-w-[210px]">
+          <div class="flex items-center justify-between text-xs font-bold text-sage-700 mb-1.5">
+            <span><i class="fa-solid fa-shoe-prints text-peach-500 mr-1"></i>旅程打卡進度</span>
+            <span id="progress-text">0 / 15 站</span>
+          </div>
+          <div class="w-full h-2.5 bg-sage-100 rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-sage-500 to-peach-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day Switcher Tabs -->
+      <nav class="mt-6 flex gap-2.5 overflow-x-auto no-scrollbar pb-1" aria-label="行程天數切換">
+        <button onclick="switchDay(1)" id="tab-day-1" class="day-tab flex-1 min-w-[140px] flex items-center justify-center gap-2.5 px-4 py-3 rounded-2xl font-bold text-sm sm:text-base transition-all duration-300 shadow-sm cursor-pointer border-2">
+          <span class="text-lg">🏞️</span>
+          <div class="text-left">
+            <div class="text-[11px] opacity-80 leading-none">12/12 (六) · 15~19°C</div>
+            <div class="leading-tight mt-0.5">Day 1 後慈湖與上山</div>
+          </div>
+        </button>
+
+        <button onclick="switchDay(2)" id="tab-day-2" class="day-tab flex-1 min-w-[140px] flex items-center justify-center gap-2.5 px-4 py-3 rounded-2xl font-bold text-sm sm:text-base transition-all duration-300 shadow-sm cursor-pointer border-2">
+          <span class="text-lg">🌲</span>
+          <div class="text-left">
+            <div class="text-[11px] opacity-80 leading-none">12/13 (日) · 16~22°C</div>
+            <div class="leading-tight mt-0.5">Day 2 拉拉山巨木古道</div>
+          </div>
+        </button>
+
+        <button onclick="switchDay(3)" id="tab-day-3" class="day-tab flex-1 min-w-[140px] flex items-center justify-center gap-2.5 px-4 py-3 rounded-2xl font-bold text-sm sm:text-base transition-all duration-300 shadow-sm cursor-pointer border-2">
+          <span class="text-lg">🍃</span>
+          <div class="text-left">
+            <div class="text-[11px] opacity-80 leading-none">12/14 (一) · 12~17°C</div>
+            <div class="leading-tight mt-0.5">Day 3 老茶廠茶香賦歸</div>
+          </div>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-6 pb-20">
+    <!-- 3-Day Weather Forecast & Mountain Tips Card -->
+    <section class="mb-6 bg-paper rounded-3xl p-4 sm:p-5 shadow-sm border border-sage-200/90 card-enter">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">⛅</span>
+          <div>
+            <h2 class="text-sm sm:text-base font-black text-sage-800">桃園復興區 × 拉拉山三日天氣預報</h2>
+            <p class="text-[11px] sm:text-xs text-sage-600">上巴陵海拔約 1,100–1,500 公尺，體感溫度比平地低 5–7°C</p>
+          </div>
+        </div>
+        <div class="inline-flex items-center gap-1.5 bg-starlight-800 text-amber-200 text-[11px] sm:text-xs font-bold px-3 py-1 rounded-full shadow-2xs">
+          <i class="fa-solid fa-meteor text-amber-300 animate-pulse"></i>
+          <span>12/12–14 適逢雙子座流星雨活躍期！</span>
+        </div>
+      </div>
+
+      <!-- 3-Day Forecast Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <!-- Day 1 Weather -->
+        <div onclick="switchDay(1)" class="cursor-pointer rounded-2xl p-3.5 bg-gradient-to-br from-sage-50 to-cream border border-sage-200 hover:border-peach-400 transition group">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-sage-700">12/12 (六) Day 1</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-700">降雨 15%</span>
+          </div>
+          <div class="my-2 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="text-3xl animate-float-slow inline-block">☁️</span>
+              <div>
+                <div class="font-black text-sage-900 text-sm">多雲舒適</div>
+                <div class="text-[11px] text-sage-600">東南風 9 mph · 濕度 88%</div>
+              </div>
+            </div>
+            <div class="text-right">
+              <div class="text-lg font-black text-sage-800">15°~19°</div>
+              <div class="text-[10px] font-bold text-indigo-600">夜宿約 11°C</div>
+            </div>
+          </div>
+          <p class="text-[11px] text-sage-700 bg-white/80 rounded-xl px-2.5 py-1.5 border border-sage-200/60">
+            白天走後慈湖涼爽宜人，入夜巴陵鐵塔觀星記得穿羽絨衣！
+          </p>
+        </div>
+
+        <!-- Day 2 Weather -->
+        <div onclick="switchDay(2)" class="cursor-pointer rounded-2xl p-3.5 bg-gradient-to-br from-amber-50/70 to-cream border border-amber-200/80 hover:border-peach-400 transition group">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-wood-800">12/13 (日) Day 2</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">降雨 15%</span>
+          </div>
+          <div class="my-2 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="text-3xl animate-sway inline-block">⛅</span>
+              <div>
+                <div class="font-black text-sage-900 text-sm">多雲時晴</div>
+                <div class="text-[11px] text-sage-600">南風 5 mph · 濕度 86%</div>
+              </div>
+            </div>
+            <div class="text-right">
+              <div class="text-lg font-black text-peach-600">16°~22°</div>
+              <div class="text-[10px] font-bold text-indigo-600">夜宿約 12°C</div>
+            </div>
+          </div>
+          <p class="text-[11px] text-wood-800 bg-white/80 rounded-xl px-2.5 py-1.5 border border-amber-200/60">
+            三天中天氣最暖晴！巨木森林浴超好拍，夜晚巴陵大橋星空可期。
+          </p>
+        </div>
+
+        <!-- Day 3 Weather -->
+        <div onclick="switchDay(3)" class="cursor-pointer rounded-2xl p-3.5 bg-gradient-to-br from-slate-100/80 to-cream border border-slate-200 hover:border-peach-400 transition group">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-slate-700">12/14 (一) Day 3</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-700">降雨 15%</span>
+          </div>
+          <div class="my-2 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="text-3xl animate-float-reverse inline-block">🌥️</span>
+              <div>
+                <div class="font-black text-sage-900 text-sm">多雲轉涼</div>
+                <div class="text-[11px] text-sage-600">東北風 6 mph · 濕度 91%</div>
+              </div>
+            </div>
+            <div class="text-right">
+              <div class="text-lg font-black text-sky-800">12°~17°</div>
+              <div class="text-[10px] font-bold text-slate-600">濕度偏高</div>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-700 bg-white/80 rounded-xl px-2.5 py-1.5 border border-slate-200/80">
+            週一氣溫明顯下降轉涼，下山前往大溪老茶廠喝熱茶剛剛好！
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Animated Scenic Header Banner Container -->
+    <section id="scenic-banner" class="mb-7 rounded-3xl overflow-hidden shadow-md border border-sage-200/80 bg-paper card-enter">
+      <!-- Dynamically injected SVG illustration banner per day -->
+    </section>
+
+    <!-- Filter / Highlight Quick Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+      <div class="flex items-center gap-2 text-sm font-bold text-sage-800">
+        <span class="inline-block w-2 h-5 bg-peach-500 rounded-full"></span>
+        <span id="day-subtitle">Day 1 行程時間軸（點擊卡片可勾選打卡）</span>
+      </div>
+
+      <div class="flex items-center gap-1.5 text-xs">
+        <span class="px-2.5 py-1 rounded-full bg-peach-100 text-peach-600 font-bold">🍑 必吃美食</span>
+        <span class="px-2.5 py-1 rounded-full bg-starlight-800 text-amber-200 font-bold">✨ 追星推薦</span>
+      </div>
+    </div>
+
+    <!-- Timeline Container -->
+    <div id="timeline-container" class="relative space-y-5">
+      <!-- Dynamically injected itinerary cards -->
+    </div>
+
+    <!-- Bottom Day Navigation -->
+    <div class="mt-10 flex items-center justify-between gap-3 pt-5 border-t border-sage-200">
+      <button id="prev-day-btn" onclick="changeDayStep(-1)" class="px-4 py-2.5 rounded-2xl bg-paper hover:bg-sage-100 text-sage-800 font-bold text-sm border border-sage-200 shadow-sm transition cursor-pointer disabled:opacity-40 disabled:pointer-events-none">
+        <i class="fa-solid fa-arrow-left mr-1.5"></i>上一天行程
+      </button>
+      <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="px-4 py-2.5 rounded-2xl bg-sage-100 hover:bg-sage-200 text-sage-800 font-bold text-sm transition cursor-pointer">
+        <i class="fa-solid fa-arrow-up mr-1"></i>回到頂部
+      </button>
+      <button id="next-day-btn" onclick="changeDayStep(1)" class="px-4 py-2.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-bold text-sm shadow-sm transition cursor-pointer disabled:opacity-40 disabled:pointer-events-none">
+        下一天行程<i class="fa-solid fa-arrow-right ml-1.5"></i>
+      </button>
+    </div>
+  </main>
+
+  <!-- MODAL 1: 後慈湖入園預約憑證 (Booking Voucher Modal) -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+    <div class="bg-paper rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border-2 border-sage-200 card-enter">
+      <!-- Ticket Top Header -->
+      <div class="bg-gradient-to-r from-sage-700 to-sage-600 text-white p-5 relative">
+        <button onclick="closeBookingModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="flex items-center gap-2 text-xs font-bold text-sage-100 uppercase tracking-wider mb-1">
+          <i class="fa-solid fa-passport"></i> 後慈湖入園申請核准憑證
+        </div>
+        <h3 class="text-xl font-black">2026/12/12 (六) 09:40 集合</h3>
+        <p class="text-xs text-sage-100 mt-1">請於 09:40 至慈湖遊客中心報到，10:00 準時出發</p>
+      </div>
+
+      <!-- Ticket Body -->
+      <div class="p-5 space-y-3 text-sm">
+        <div class="bg-peach-100/70 border border-peach-200 rounded-2xl p-3 text-xs text-peach-600 font-bold flex items-center gap-2">
+          <i class="fa-solid fa-circle-info text-base"></i>
+          <span>點擊右側按鈕可一鍵複製「核准編號」與「密碼」，方便現場查詢報到！</span>
+        </div>
+
+        <!-- Copyable Fields -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-sage-50 p-3 rounded-2xl border border-sage-200 flex items-center justify-between">
+            <div>
+              <div class="text-xs text-sage-600 font-bold">核准編號</div>
+              <div class="text-base font-black text-sage-800 tracking-wide">2026121215224</div>
+            </div>
+            <button onclick="copyText('2026121215224', '核准編號')" class="px-3 py-1.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-bold shadow-xs transition cursor-pointer">
+              <i class="fa-regular fa-copy mr-1"></i>複製
+            </button>
+          </div>
+
+          <div class="bg-sage-50 p-3 rounded-2xl border border-sage-200 flex items-center justify-between">
+            <div>
+              <div class="text-xs text-sage-600 font-bold">查詢密碼</div>
+              <div class="text-base font-black text-sage-800 tracking-wide">62237a63</div>
+            </div>
+            <button onclick="copyText('62237a63', '查詢密碼')" class="px-3 py-1.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-bold shadow-xs transition cursor-pointer">
+              <i class="fa-regular fa-copy mr-1"></i>複製
+            </button>
+          </div>
+        </div>
+
+        <!-- Leader Details -->
+        <div class="bg-cream rounded-2xl p-4 border border-sage-200/80 space-y-2 text-xs sm:text-sm">
+          <div class="flex justify-between py-1 border-b border-sage-200/60">
+            <span class="text-sage-600 font-bold">參觀入園時段</span>
+            <span class="font-bold text-sage-900">2026/12/12 09:40集合 10:00出發</span>
+          </div>
+          <div class="flex justify-between py-1 border-b border-sage-200/60">
+            <span class="text-sage-600 font-bold">領隊姓名 / 人數</span>
+            <span class="font-bold text-sage-900">林雨欣（共 2 人）</span>
+          </div>
+          <div class="flex justify-between py-1 border-b border-sage-200/60">
+            <span class="text-sage-600 font-bold">領隊證件後4碼</span>
+            <span class="font-bold text-sage-900">6161（1991年01月）</span>
+          </div>
+          <div class="flex justify-between py-1 border-b border-sage-200/60">
+            <span class="text-sage-600 font-bold">聯絡電話 / 手機</span>
+            <span class="font-bold text-sage-900">0930483679</span>
+          </div>
+          <div class="flex justify-between py-1">
+            <span class="text-sage-600 font-bold">居住地區 / Email</span>
+            <span class="font-bold text-sage-900">新北市 / yslin0111@gmail.com</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-5 pb-5">
+        <button onclick="closeBookingModal()" class="w-full py-3 rounded-2xl bg-sage-800 hover:bg-sage-700 text-white font-bold text-sm transition cursor-pointer">
+          完成檢視
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: 景點與地圖連結總覽 (Quick Links Modal) -->
+  <div id="links-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+    <div class="bg-paper rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border-2 border-sage-200 card-enter">
+      <div class="bg-sage-100 p-5 flex items-center justify-between border-b border-sage-200">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">🧭</span>
+          <div>
+            <h3 class="text-lg font-black text-sage-800">行程景點與地圖快速傳送門</h3>
+            <p class="text-xs text-sage-600">點擊可直接開啟官方介紹或 Google 地圖導航</p>
+          </div>
+        </div>
+        <button onclick="closeLinksModal()" class="w-8 h-8 rounded-full bg-white hover:bg-sage-200 flex items-center justify-center text-sage-700 transition cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-2.5 max-h-[70vh] overflow-y-auto">
+        <a href="https://travel.tycg.gov.tw/zh-tw/travel/attraction/386" target="_blank" rel="noopener" class="flex items-center justify-between p-3.5 rounded-2xl bg-cream hover:bg-sage-50 border border-sage-200 transition group">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">🏕️</span>
+            <div>
+              <div class="font-bold text-sage-800 group-hover:text-sage-600">後慈湖｜桃園觀光導覽網</div>
+              <div class="text-xs text-sage-600">桃園市大溪區福安里復興路一段1097號</div>
+            </div>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square text-sage-500"></i>
+        </a>
+
+        <a href="https://share.google/CyIAkaveLPl2f4AzL" target="_blank" rel="noopener" class="flex items-center justify-between p-3.5 rounded-2xl bg-peach-100/50 hover:bg-peach-100 border border-peach-200 transition group">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">🥤</span>
+            <div>
+              <div class="font-bold text-peach-600">角板山水蜜桃冰沙創始店</div>
+              <div class="text-xs text-wood-700">角板山商圈必喝清涼水蜜桃冰沙！</div>
+            </div>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square text-peach-500"></i>
+        </a>
+
+        <a href="https://maps.google.com/?q=336桃園市復興區華陵里9鄰巴崚88-1號" target="_blank" rel="noopener" class="flex items-center justify-between p-3.5 rounded-2xl bg-cream hover:bg-sage-50 border border-sage-200 transition group">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">🏨</span>
+            <div>
+              <div class="font-bold text-sage-800 group-hover:text-sage-600">雲山房（住宿民宿導航）</div>
+              <div class="text-xs text-sage-600">336桃園市復興區華陵里9鄰巴崚88-1號</div>
+            </div>
+          </div>
+          <i class="fa-solid fa-location-dot text-peach-500"></i>
+        </a>
+
+        <a href="https://m.facebook.com/story.php?story_fbid=pfbid0kRPpLnDenJs5QMLWCYhhJUyKLkD3DdwHk5jKZ4XerKcnr4CZF2uZS9CeGGK3to48l&id=100092117414282" target="_blank" rel="noopener" class="flex items-center justify-between p-3.5 rounded-2xl bg-cream hover:bg-sage-50 border border-sage-200 transition group">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">🌳</span>
+            <div>
+              <div class="font-bold text-sage-800 group-hover:text-sage-600">拉拉山生態導覽資訊</div>
+              <div class="text-xs text-sage-600">集合地點：復興區華陵里巴陵207號（遊客中心）</div>
+            </div>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square text-sage-500"></i>
+        </a>
+
+        <a href="https://travel.tycg.gov.tw/zh-tw/travel/attraction/963" target="_blank" rel="noopener" class="flex items-center justify-between p-3.5 rounded-2xl bg-cream hover:bg-sage-50 border border-sage-200 transition group">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">🍃</span>
+            <div>
+              <div class="font-bold text-sage-800 group-hover:text-sage-600">大溪老茶廠｜桃園觀光導覽網</div>
+              <div class="text-xs text-sage-600">14:30–15:20 下午場專人導覽與下午茶</div>
+            </div>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square text-sage-500"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: 互動式行李準備清單 (Interactive Packing Checklist Modal) -->
+  <div id="packing-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-3 sm:p-4">
+    <div class="bg-paper rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border-2 border-sage-200 card-enter">
+      <!-- Header -->
+      <div class="bg-gradient-to-r from-wood-700 to-wood-600 text-white p-5 shrink-0">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-200 mb-1">
+              <span>🎒 專屬行程打包助手</span>
+              <span>·</span>
+              <span>針對 12°C–22°C 山區溫差與健行規劃</span>
+            </div>
+            <h3 class="text-xl font-black">拉拉山三天兩夜｜行李準備清單</h3>
+          </div>
+          <button onclick="closePackingModal()" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition cursor-pointer shrink-0">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- Packing Progress Bar -->
+        <div class="mt-3.5 bg-black/20 rounded-2xl p-3">
+          <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+            <span>打包完成度</span>
+            <span id="modal-pack-progress-text" class="text-amber-200">0 / 24 項已準備 (0%)</span>
+          </div>
+          <div class="w-full h-2.5 bg-white/20 rounded-full overflow-hidden">
+            <div id="modal-pack-progress-bar" class="h-full bg-gradient-to-r from-amber-300 to-peach-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add Custom Item Bar -->
+      <div class="px-5 py-3 bg-cream border-b border-sage-200 flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
+        <select id="custom-pack-cat" class="bg-paper border border-sage-200 rounded-xl px-2.5 py-2 text-xs font-bold text-sage-800 focus:outline-none focus:border-sage-500">
+          <option value="docs">📄 證件憑證</option>
+          <option value="clothes">🧥 保暖穿搭</option>
+          <option value="gear" selected>🥾 健行觀星</option>
+          <option value="care">🔌 3C與個人</option>
+        </select>
+        <input id="custom-pack-input" type="text" placeholder="輸入自訂要帶的物品（例如：拍立得、零食...）"
+               onkeydown="if(event.key==='Enter') addCustomPackItem()"
+               class="flex-1 min-w-[160px] bg-paper border border-sage-200 rounded-xl px-3 py-2 text-xs sm:text-sm text-sage-900 placeholder:text-sage-400 focus:outline-none focus:border-sage-500">
+        <button onclick="addCustomPackItem()" class="bg-sage-600 hover:bg-sage-700 active:scale-95 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition cursor-pointer shrink-0">
+          <i class="fa-solid fa-plus mr-1"></i>新增
+        </button>
+      </div>
+
+      <!-- Checklist Categories Body -->
+      <div id="packing-list-container" class="p-5 overflow-y-auto space-y-5 flex-1">
+        <!-- Dynamically populated packing categories -->
+      </div>
+
+      <!-- Footer Actions -->
+      <div class="px-5 py-3.5 bg-cream border-t border-sage-200 flex items-center justify-between gap-3 shrink-0">
+        <button onclick="resetPackingList()" class="text-xs font-bold text-sage-600 hover:text-peach-600 px-3 py-2 rounded-xl hover:bg-peach-100/50 transition cursor-pointer">
+          <i class="fa-solid fa-rotate-left mr-1"></i>重置勾選狀態
+        </button>
+        <button onclick="closePackingModal()" class="px-6 py-2.5 rounded-2xl bg-sage-800 hover:bg-sage-700 text-white font-bold text-sm shadow-xs transition cursor-pointer">
+          完成打包檢視
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Complete Itinerary Data preserving every single detail from the user's document
+    const itineraryData = {
+      1: {
+        subtitle: "Day 1｜週六 2026/12/12：大溪秘境與上山追星",
+        bannerHTML: `
+          <div class="relative bg-gradient-to-r from-[#DCECE0] via-[#EBF4EC] to-[#D4E6D9] p-5 sm:p-7 overflow-hidden">
+            <svg class="w-full h-36 sm:h-44" viewBox="0 0 800 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Soft Mountain Hills -->
+              <path d="M0 140 Q150 50 320 130 T650 110 T800 135 L800 180 L0 180 Z" fill="#9EC1A3" opacity="0.55"/>
+              <path d="M80 155 Q260 65 460 145 T800 120 L800 180 L80 180 Z" fill="#74A07B" opacity="0.7"/>
+              <!-- Houcihu Crescent Lake -->
+              <path d="M230 145 Q380 125 540 145 Q620 155 520 168 Q350 175 210 160 Q180 152 230 145 Z" fill="#7CC0D8"/>
+              <path d="M270 152 Q380 145 490 154" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+              <!-- Animated Swaying Trees -->
+              <g class="animate-sway">
+                <rect x="132" y="105" width="6" height="28" rx="3" fill="#6E4B2A"/>
+                <circle cx="135" cy="95" r="22" fill="#467252"/>
+                <circle cx="122" cy="102" r="15" fill="#5C8D69"/>
+              </g>
+              <g class="animate-sway" style="animation-delay: 1s;">
+                <rect x="642" y="98" width="7" height="32" rx="3" fill="#6E4B2A"/>
+                <polygon points="645,55 620,105 670,105" fill="#35593F"/>
+                <polygon points="645,75 615,118 675,118" fill="#467252"/>
+              </g>
+              <!-- Little Car driving on mountain road -->
+              <g class="animate-car" transform="translate(360, 102)">
+                <rect x="0" y="12" width="44" height="14" rx="6" fill="#EC7452"/>
+                <path d="M8 12 L14 3 L30 3 L36 12 Z" fill="#FBD0C2"/>
+                <circle cx="11" cy="26" r="5" fill="#2D3A30"/>
+                <circle cx="33" cy="26" r="5" fill="#2D3A30"/>
+              </g>
+              <!-- Floating Sun & Clouds -->
+              <circle cx="700" cy="38" r="20" fill="#FBBF24" opacity="0.85"/>
+              <path class="animate-float-slow" d="M180 45 Q168 45 168 35 Q168 25 180 25 Q185 16 198 16 Q212 16 215 26 Q226 26 226 35 Q226 45 212 45 Z" fill="#FFFFFF" opacity="0.9"/>
+            </svg>
+            <div class="mt-1 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold text-sage-800">
+              <span>🏞️ 今日亮點：後慈湖 3.14km 秘境導覽 → 角板山大喝水蜜桃冰沙 → 巴陵鐵塔追星</span>
+              <span class="bg-white/80 px-3 py-1 rounded-full text-sage-700">☁️ 15~19°C · 宿：雲山房</span>
+            </div>
+          </div>
+        `,
+        stops: [
+          {
+            id: "d1-1",
+            time: "08:00",
+            icon: "🚗",
+            title: "準時出發前往桃園大溪",
+            tag: "啟程",
+            tagStyle: "bg-sage-100 text-sage-700",
+            desc: "迎著晨光從新北出發，前往充滿歷史與自然風光的大溪慈湖地區，展開三天兩夜的山林小旅行！",
+            tips: "建議提前 10–15 分鐘抵達慈湖停車場，步行至遊客中心報到。"
+          },
+          {
+            id: "d1-2",
+            time: "09:40",
+            icon: "🏕️",
+            title: "後慈湖秘境導覽（09:40集合 / 10:00出發）",
+            tag: "已預約憑證",
+            tagStyle: "bg-peach-100 text-peach-600",
+            address: "桃園市大溪區福安里復興路一段1097號",
+            mapQuery: "桃園市大溪區福安里復興路一段1097號",
+            linkUrl: "https://travel.tycg.gov.tw/zh-tw/travel/attraction/386",
+            linkText: "後慈湖官方介紹",
+            desc: "全程需步行約 3.14 公里，約需安排 2.5 至 3 小時參觀。由專業導覽員帶領走入塵封半世紀的戰備秘境與月牙形後慈湖。",
+            customWidget: "houcihu-map",
+            showBookingBtn: true
+          },
+          {
+            id: "d1-3",
+            time: "中午時段",
+            icon: "🍑",
+            title: "角板山商圈午餐 & 必喝水蜜桃冰沙！",
+            tag: "🍑 必吃美食",
+            tagStyle: "bg-peach-500 text-white",
+            desc: "走完 3.14 公里步道後來角板山商圈大快朵頤！精選山產美味與消暑聖品：",
+            highlights: [
+              { name: "天賜佳雞", note: "招牌土雞與山野佳餚" },
+              { name: "採山人-山產料理", note: "角板山商圈道地山產風味餐" },
+              { name: "角板山水蜜桃冰沙創始店 🥤", note: "超想喝的靈魂飲品！香甜濃郁水蜜桃冰沙", link: "https://share.google/CyIAkaveLPl2f4AzL" }
+            ]
+          },
+          {
+            id: "d1-4",
+            time: "午後悠閒",
+            icon: "🏛️",
+            title: "角板山行館漫步賞景",
+            tag: "景點散步",
+            tagStyle: "bg-sage-100 text-sage-700",
+            desc: "飽餐一頓後順遊角板山行館園區，欣賞思親亭溪口台地美景、戰備隧道與老樟樹林蔭步道。",
+            mapQuery: "角板山行館"
+          },
+          {
+            id: "d1-5",
+            time: "約 16:00",
+            icon: "⛰️",
+            title: "開車沿北橫公路上山前往拉拉山",
+            tag: "山路行車",
+            tagStyle: "bg-amber-100 text-amber-800",
+            desc: "約下午 4 點啟程沿台 7 線北橫公路蜿蜒上山，感受雲霧繚繞的森林氣息，前往拉拉山住宿點。"
+          },
+          {
+            id: "d1-6",
+            time: "晚上 & 星空",
+            icon: "✨",
+            title: "入住「雲山房」＆ 巴陵鐵塔看星星",
+            tag: "✨ 追星推薦",
+            tagStyle: "bg-starlight-800 text-amber-200",
+            isNight: true,
+            address: "336桃園市復興區華陵里9鄰巴崚88-1號",
+            mapQuery: "336桃園市復興區華陵里9鄰巴崚88-1號",
+            desc: "抵達山林民宿「雲山房」辦理入住與享用晚餐。若晚上天氣晴朗無雲，推薦前往「巴陵鐵塔」仰望無光害的璀璨高山星空！",
+            tips: "高山夜晚氣溫較低（12月約 8–12°C），看星星記得穿上保暖防風外套與毛帽！"
+          }
+        ]
+      },
+      2: {
+        subtitle: "Day 2｜週日 2026/12/13：拉拉山巨木與古道探險",
+        bannerHTML: `
+          <div class="relative bg-gradient-to-r from-[#2D4A36] via-[#3A5F46] to-[#1D2B44] p-5 sm:p-7 overflow-hidden text-white">
+            <svg class="w-full h-36 sm:h-44" viewBox="0 0 800 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Twinkling Stars on right night side -->
+              <circle class="animate-twinkle" cx="620" cy="30" r="2.5" fill="#FDE68A"/>
+              <circle class="animate-twinkle-delay" cx="690" cy="48" r="3" fill="#FDE68A"/>
+              <circle class="animate-twinkle" cx="745" cy="25" r="2" fill="#FFFFFF"/>
+              <circle class="animate-twinkle-delay" cx="655" cy="68" r="2" fill="#FFFFFF"/>
+              <path d="M725 45 A14 14 0 1 0 740 62 A11 11 0 1 1 725 45 Z" fill="#FCD34D"/>
+              <!-- Giant Lalashan Cypress Trees -->
+              <g class="animate-sway">
+                <rect x="115" y="65" width="16" height="95" rx="4" fill="#5C3D22"/>
+                <polygon points="123,12 75,75 171,75" fill="#5C8D69"/>
+                <polygon points="123,38 68,105 178,105" fill="#467252"/>
+                <polygon points="123,65 62,135 184,135" fill="#35593F"/>
+              </g>
+              <g class="animate-sway" style="animation-delay: 0.8s;">
+                <rect x="235" y="80" width="12" height="80" rx="3" fill="#5C3D22"/>
+                <polygon points="241,28 202,85 280,85" fill="#74A07B"/>
+                <polygon points="241,54 195,112 287,112" fill="#5C8D69"/>
+              </g>
+              <!-- Baling Pink/Red Arch Bridge Illustration -->
+              <path d="M430 145 Q540 75 650 145" stroke="#F472B6" stroke-width="6" fill="none"/>
+              <line x1="430" y1="145" x2="650" y2="145" stroke="#FBCFE8" stroke-width="4"/>
+              <line x1="485" y1="115" x2="485" y2="145" stroke="#F472B6" stroke-width="2"/>
+              <line x1="540" y1="110" x2="540" y2="145" stroke="#F472B6" stroke-width="2"/>
+              <line x1="595" y1="115" x2="595" y2="145" stroke="#F472B6" stroke-width="2"/>
+              <!-- Mist Ribbon -->
+              <path class="animate-float-slow" d="M40 155 Q200 135 380 155 T760 150" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" opacity="0.22"/>
+            </svg>
+            <div class="mt-1 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold text-sage-100">
+              <span>🌲 今日亮點：拉拉山 5 小時巨木生態導覽 → 上巴陵午餐 → 巴陵古道 → 巴陵大橋觀星</span>
+              <span class="bg-white/15 px-3 py-1 rounded-full text-amber-200">⛅ 16~22°C · 宿：雲山房</span>
+            </div>
+          </div>
+        `,
+        stops: [
+          {
+            id: "d2-1",
+            time: "07:00",
+            icon: "🍳",
+            title: "雲山房享用營養早餐",
+            tag: "晨間食光",
+            tagStyle: "bg-amber-100 text-amber-800",
+            desc: "在清新高山空氣中甦醒，於民宿享用熱騰騰的早餐，為接下來的 5 小時拉拉山巨木健行補足滿滿體力！"
+          },
+          {
+            id: "d2-2",
+            time: "08:00",
+            icon: "🚙",
+            title: "出發前往拉拉山遊客中心集合",
+            tag: "集合點",
+            tagStyle: "bg-sage-100 text-sage-700",
+            address: "336桃園市復興區華陵里巴陵207號",
+            mapQuery: "336桃園市復興區華陵里巴陵207號",
+            desc: "準時於 08:00 從雲山房出發，前往拉拉山遊客中心（巴陵207號）與生態導覽老師會合。"
+          },
+          {
+            id: "d2-3",
+            time: "09:00 – 14:00",
+            icon: "🌳",
+            title: "拉拉山生態導覽（約 5 小時深度體驗）",
+            tag: "核心行程",
+            tagStyle: "bg-sage-600 text-white",
+            linkUrl: "https://m.facebook.com/story.php?story_fbid=pfbid0kRPpLnDenJs5QMLWCYhhJUyKLkD3DdwHk5jKZ4XerKcnr4CZF2uZS9CeGGK3to48l&id=100092117414282",
+            linkText: "拉拉山導覽貼文資訊",
+            desc: "漫步在千年紅檜巨木群與雲霧森林之中，聆聽專業生態導覽解說（全程約 5 小時），大口呼吸滿滿芬多精！",
+            tips: "建議攜帶隨身保溫瓶、輕便雨衣、防滑健行鞋與少量行動糧（堅果/巧克力）。"
+          },
+          {
+            id: "d2-4",
+            time: "14:00 後",
+            icon: "🍲",
+            title: "上巴陵商圈享用午餐",
+            tag: "🍑 必吃美食",
+            tagStyle: "bg-peach-500 text-white",
+            mapQuery: "上巴陵商圈",
+            desc: "結束 5 小時森林探索後，前往熱鬧的「上巴陵商圈」品嚐高山高麗菜、竹筒飯、馬告香腸與熱呼呼山產合菜！"
+          },
+          {
+            id: "d2-5",
+            time: "下午時光",
+            icon: "🌉",
+            title: "巴陵古道生態園區漫步",
+            tag: "生態步道",
+            tagStyle: "bg-sage-100 text-sage-700",
+            mapQuery: "巴陵古道生態園區",
+            desc: "串聯起拉拉山遊客中心與巴陵大橋的森林步道，沿途有繩橋、蝴蝶館、甲蟲館與闊葉林樹冠生態，輕鬆好走又好拍。"
+          },
+          {
+            id: "d2-6",
+            time: "晚上 & 星空",
+            icon: "🌌",
+            title: "民宿附近晚餐 ＆ 巴陵大橋看星星",
+            tag: "✨ 追星推薦",
+            tagStyle: "bg-starlight-800 text-amber-200",
+            isNight: true,
+            mapQuery: "巴陵大橋",
+            desc: "晚上在雲山房附近享用溫馨晚餐。若天氣晴朗，夜裡可前往橫跨大漢溪的「巴陵大橋」散步看星星，欣賞橋身光雕與銀河星斗相映的浪漫夜色！"
+          }
+        ]
+      },
+      3: {
+        subtitle: "Day 3｜週一 2026/12/14：老茶廠時光與悠閒賦歸",
+        bannerHTML: `
+          <div class="relative bg-gradient-to-r from-[#EDE3D2] via-[#F7EFE2] to-[#E2ECE1] p-5 sm:p-7 overflow-hidden">
+            <svg class="w-full h-36 sm:h-44" viewBox="0 0 800 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Tea Plantation Terraces -->
+              <path d="M0 135 Q200 105 420 140 T800 125 L800 180 L0 180 Z" fill="#84A98C" opacity="0.65"/>
+              <path d="M0 152 Q240 125 480 155 T800 142 L800 180 L0 180 Z" fill="#5C8D69" opacity="0.85"/>
+              <!-- Daxi Old Tea Factory Blue-Grey Brick Building -->
+              <g transform="translate(170, 52)">
+                <rect x="0" y="25" width="170" height="65" rx="4" fill="#64748B"/>
+                <polygon points="-8,25 85,0 178,25" fill="#334155"/>
+                <!-- Tall Factory Windows -->
+                <rect x="20" y="38" width="18" height="38" rx="2" fill="#E2E8F0"/>
+                <rect x="52" y="38" width="18" height="38" rx="2" fill="#E2E8F0"/>
+                <rect x="84" y="38" width="18" height="38" rx="2" fill="#E2E8F0"/>
+                <rect x="116" y="38" width="18" height="38" rx="2" fill="#E2E8F0"/>
+              </g>
+              <!-- Warm Teacup with Rising Steam -->
+              <g transform="translate(520, 82)">
+                <path class="animate-steam" d="M22 8 Q16 -4 24 -14" stroke="#8C6239" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                <path class="animate-steam-delay" d="M36 8 Q42 -4 34 -14" stroke="#8C6239" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                <path d="M10 18 L50 18 L45 46 Q43 54 30 54 Q17 54 15 46 Z" fill="#FFFDF9" stroke="#8C6239" stroke-width="2.5"/>
+                <path d="M49 23 Q60 23 60 32 Q60 41 47 41" stroke="#8C6239" stroke-width="2.5" fill="none"/>
+                <ellipse cx="30" cy="56" rx="26" ry="4" fill="#D6C3A5"/>
+              </g>
+              <!-- Floating Tea Leaves -->
+              <path class="animate-float-slow" d="M430 45 Q445 35 455 48 Q440 58 430 45 Z" fill="#5C8D69"/>
+              <path class="animate-float-reverse" d="M640 55 Q655 45 665 58 Q650 68 640 55 Z" fill="#74A07B"/>
+            </svg>
+            <div class="mt-1 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold text-wood-800">
+              <span>🍃 今日亮點：睡到自然醒 → 下山午餐 → 大溪老茶廠 50 分鐘專人導覽 → 悠閒下午茶</span>
+              <span class="bg-white/80 px-3 py-1 rounded-full text-sage-700">🌥️ 12~17°C · 16:30 返北</span>
+            </div>
+          </div>
+        `,
+        stops: [
+          {
+            id: "d3-1",
+            time: "09:00 前",
+            icon: "🛌",
+            title: "睡到自然醒 ＆ 享用民宿早餐",
+            tag: "慢活晨間",
+            tagStyle: "bg-amber-100 text-amber-800",
+            desc: "第三天不趕行程，在山林鳥鳴中自然醒來，記得在 09:00 前享用雲山房準備的美味早餐，享受陽台山景。"
+          },
+          {
+            id: "d3-2",
+            time: "11:00 前",
+            icon: "🧳",
+            title: "辦理退房 ＆ 下山覓食吃午餐",
+            tag: "退房下山",
+            tagStyle: "bg-sage-100 text-sage-700",
+            desc: "11:00 前整理行囊辦理退房，告別拉拉山雲海，悠閒開車下山沿途找間合胃口的餐廳享用午餐。"
+          },
+          {
+            id: "d3-3",
+            time: "14:30 – 15:20",
+            icon: "🍃",
+            title: "大溪老茶廠專人導覽（約 50 分鐘）",
+            tag: "茶香文化",
+            tagStyle: "bg-sage-600 text-white",
+            mapQuery: "大溪老茶廠",
+            linkUrl: "https://travel.tycg.gov.tw/zh-tw/travel/attraction/963",
+            linkText: "大溪老茶廠景點介紹",
+            desc: "參加下午場導覽（14:30–15:20，約 50 分鐘），走進融合台、日、英式建築美學的百年藍灰色茶廠，認識老茶廠歷史與傳統製茶工藝。"
+          },
+          {
+            id: "d3-4",
+            time: "15:20 – 16:30",
+            icon: "🫖",
+            title: "導覽結束後悠閒享用下午茶",
+            tag: "🍑 必吃美食",
+            tagStyle: "bg-peach-500 text-white",
+            desc: "在充滿木造窗櫺與茶香的靜謐空間裡，點一壺大溪蜜香紅茶或甘醇綠茶，搭配茶點度過最愜意的午後時光，也能順手挑選茶葉伴手禮。"
+          },
+          {
+            id: "d3-5",
+            time: "16:30",
+            icon: "🏡",
+            title: "開車出發返回台北",
+            tag: "滿載而歸",
+            tagStyle: "bg-sage-800 text-white",
+            desc: "16:30 帶著滿滿的山林芬多精、星空回憶與茶香伴手禮，啟程平安返回台北，為拉拉山三天兩夜畫下完美句點！"
+          }
+        ]
+      }
+    };
+
+    // State
+    let currentDay = 1;
+    let completedStops = JSON.parse(localStorage.getItem('lalashan_completed_stops') || '[]');
+
+    // Packing List Default Data tailored to the itinerary & 12°C-22°C mountain weather
+    const defaultPackingCategories = [
+      {
+        id: 'docs',
+        title: '📄 證件與預約憑證',
+        badge: '報到必備',
+        badgeClass: 'bg-peach-100 text-peach-600',
+        items: [
+          { id: 'p-1', text: '領隊與隊員身分證正本（後慈湖核驗必填！後四碼 6161）' },
+          { id: 'p-2', text: '後慈湖入園核准編號截圖（2026121215224 / 密碼 62237a63）' },
+          { id: 'p-3', text: '健保卡、駕照（開車走北橫上山必備）' },
+          { id: 'p-4', text: '雲山房訂房確認資訊 ＆ 適量現金（山區小吃攤多收現金）' }
+        ]
+      },
+      {
+        id: 'clothes',
+        title: '🧥 洋蔥式保暖穿搭（12°C ~ 22°C）',
+        badge: '溫差對策',
+        badgeClass: 'bg-amber-100 text-amber-800',
+        items: [
+          { id: 'p-5', text: '防風保暖羽絨外套 / 衝鋒衣（早晚低溫 12°C & 夜間觀星必備）' },
+          { id: 'p-6', text: '排汗透氣長袖上衣（走後慈湖 3.14km 與拉拉山 5 小時會流汗）' },
+          { id: 'p-7', text: '中層保暖刷毛衣 / 針織衫' },
+          { id: 'p-8', text: '好走防滑的健行鞋 / 運動鞋（兩天累計步行逾 10 公里）' },
+          { id: 'p-9', text: '毛帽、圍巾、手套（巴陵鐵塔 / 巴陵大橋追星防寒神器）' },
+          { id: 'p-10', text: '換洗衣物（3天2夜份）、厚襪子與舒適睡衣' }
+        ]
+      },
+      {
+        id: 'gear',
+        title: '🥾 健行與夜間觀星裝備',
+        badge: '山林探索',
+        badgeClass: 'bg-sage-100 text-sage-700',
+        items: [
+          { id: 'p-11', text: '輕便雙肩後背包（裝水、外套、隨身小物解放雙手）' },
+          { id: 'p-12', text: '折疊傘 / 輕便雨衣（山區濕度 86–91%，備而不患）' },
+          { id: 'p-13', text: '保溫瓶（裝熱水暖身，大溪老茶廠下午茶也能裝茶飲）' },
+          { id: 'p-14', text: '登山杖 / 護膝（拉拉山巨木區與巴陵古道上下坡保護膝蓋）' },
+          { id: 'p-15', text: '手電筒 / 頭燈（晚上去巴陵鐵塔或巴陵大橋看星星照明）' },
+          { id: 'p-16', text: '暖暖包數片（週日清晨 7 點出發 & 夜晚觀星超實用）' },
+          { id: 'p-17', text: '少量行動糧（堅果、巧克力、能量棒，5小時導覽隨時補充體力）' }
+        ]
+      },
+      {
+        id: 'care',
+        title: '🔌 3C 電子與個人用品',
+        badge: '貼心小物',
+        badgeClass: 'bg-sky-100 text-sky-700',
+        items: [
+          { id: 'p-18', text: '手機充電線、行動電源（高山低溫環境電池耗電較快）' },
+          { id: 'p-19', text: '個人常備藥品（暈車藥—北橫山路彎道多！腸胃藥、OK繃）' },
+          { id: 'p-20', text: '防曬乳、太陽眼鏡（週日多雲時晴，高山紫外線仍強）' },
+          { id: 'p-21', text: '護唇膏、保濕乳液（高山冷風吹拂防乾裂）' },
+          { id: 'p-22', text: '個人盥洗用品、牙刷牙膏（響應環保旅宿自備）' },
+          { id: 'p-23', text: '面紙、濕紙巾（喝完水蜜桃冰沙或吃山產料理清潔用）' },
+          { id: 'p-24', text: '塑膠袋 / 夾鏈袋（收納換洗衣物或隨身垃圾）' }
+        ]
+      }
+    ];
+
+    let customPackItems = JSON.parse(localStorage.getItem('lalashan_custom_pack') || '[]');
+    let checkedPackIds = JSON.parse(localStorage.getItem('lalashan_checked_pack') || '[]');
+
+    // Initialize App
+    function initApp() {
+      switchDay(1);
+      updateProgress();
+      renderPackingList();
+    }
+
+    // Switch Day Tab
+    function switchDay(day) {
+      currentDay = day;
+
+      // Update tab button styles
+      document.querySelectorAll('.day-tab').forEach((btn, idx) => {
+        const d = idx + 1;
+        if (d === day) {
+          btn.className = "day-tab flex-1 min-w-[140px] flex items-center justify-center gap-2.5 px-4 py-3 rounded-2xl font-bold text-sm sm:text-base transition-all duration-300 shadow-md cursor-pointer border-2 bg-sage-700 text-white border-sage-700 scale-[1.01]";
+        } else {
+          btn.className = "day-tab flex-1 min-w-[140px] flex items-center justify-center gap-2.5 px-4 py-3 rounded-2xl font-bold text-sm sm:text-base transition-all duration-300 shadow-xs cursor-pointer border-2 bg-paper hover:bg-sage-50 text-sage-800 border-sage-200";
+        }
+      });
+
+      // Render Banner
+      const bannerEl = document.getElementById('scenic-banner');
+      bannerEl.classList.remove('card-enter');
+      void bannerEl.offsetWidth; // trigger reflow
+      bannerEl.innerHTML = itineraryData[day].bannerHTML;
+      bannerEl.classList.add('card-enter');
+
+      // Update Subtitle
+      document.getElementById('day-subtitle').textContent = itineraryData[day].subtitle;
+
+      // Render Timeline Cards
+      renderTimeline(day);
+
+      // Update Bottom Nav Buttons
+      document.getElementById('prev-day-btn').disabled = (day === 1);
+      document.getElementById('next-day-btn').disabled = (day === 3);
+    }
+
+    function changeDayStep(step) {
+      const next = currentDay + step;
+      if (next >= 1 && next <= 3) {
+        switchDay(next);
+        window.scrollTo({ top: 180, behavior: 'smooth' });
+      }
+    }
+
+    // Render Timeline Cards for Selected Day
+    function renderTimeline(day) {
+      const container = document.getElementById('timeline-container');
+      const stops = itineraryData[day].stops;
+
+      container.innerHTML = stops.map((stop, index) => {
+        const isDone = completedStops.includes(stop.id);
+        const isLast = index === stops.length - 1;
+        const cardBg = stop.isNight
+          ? 'bg-gradient-to-br from-starlight-900 to-starlight-800 text-white border-indigo-900/80'
+          : 'bg-paper text-sage-900 border-sage-200/90';
+
+        const titleColor = stop.isNight ? 'text-amber-200' : 'text-sage-900';
+        const descColor = stop.isNight ? 'text-slate-200' : 'text-sage-700';
+
+        // Custom interactive Houcihu route map widget
+        let extraHTML = '';
+        if (stop.customWidget === 'houcihu-map') {
+          extraHTML += `
+            <div class="mt-4 bg-cream rounded-2xl p-4 border border-sage-200">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <span class="text-xs font-black text-sage-800 flex items-center gap-1.5">
+                  <i class="fa-solid fa-route text-peach-500"></i>
+                  後慈湖入園步行路線圖（全程約 3.14 公里）
+                </span>
+                <span class="text-[11px] font-bold bg-sage-200/70 text-sage-800 px-2.5 py-0.5 rounded-full">約 2.5 ~ 3 小時</span>
+              </div>
+
+              <!-- Interactive Animated SVG Route Map recreated from document -->
+              <div class="relative bg-[#F5E8D3] rounded-xl p-3 border border-amber-200/80 overflow-hidden">
+                <svg class="w-full h-44 sm:h-52" viewBox="0 0 600 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Green Hills Background -->
+                  <ellipse cx="220" cy="85" rx="110" ry="45" fill="#9BB88F" opacity="0.6"/>
+                  <ellipse cx="440" cy="110" rx="95" ry="50" fill="#7D9E72" opacity="0.6"/>
+                  <!-- Front Cihu Lake -->
+                  <path d="M350 155 Q410 135 470 160 Q490 185 430 195 Q360 195 350 155 Z" fill="#74B9D8"/>
+                  <text x="415" y="175" fill="#FFFFFF" font-size="12" font-weight="bold">慈湖</text>
+                  <!-- Back Cihu (Houcihu Crescent Lake) -->
+                  <path d="M475 20 Q505 20 500 65 Q495 100 535 120 Q520 135 490 112 Q465 85 475 20 Z" fill="#5CA8CC"/>
+                  <text x="478" y="75" fill="#FFFFFF" font-size="11" font-weight="bold">後慈湖</text>
+
+                  <!-- Animated Yellow Dashed Walking Path -->
+                  <path d="M235 175 L345 170 Q375 155 410 125 Q435 105 425 80 Q445 70 462 72 Q465 40 482 18 L515 15"
+                        stroke="#FACC15" stroke-width="5" stroke-dasharray="8 6" stroke-linecap="round" class="animate-dash"/>
+
+                  <!-- Waypoint Nodes -->
+                  <!-- 1. 慈湖遊客中心 -->
+                  <circle cx="235" cy="175" r="7" fill="#DC2626" stroke="#FFFFFF" stroke-width="2"/>
+                  <rect x="165" y="186" width="135" height="24" rx="6" fill="#DBEAFE" stroke="#60A5FA"/>
+                  <text x="232" y="202" text-anchor="middle" fill="#1E3A8A" font-size="10.5" font-weight="bold">1. 慈湖遊客中心(報到處)</text>
+
+                  <!-- 2. 驗票亭 -->
+                  <circle cx="410" cy="125" r="6" fill="#DC2626" stroke="#FFFFFF" stroke-width="2"/>
+                  <rect x="422" y="118" width="52" height="20" rx="5" fill="#DBEAFE" stroke="#60A5FA"/>
+                  <text x="448" y="132" text-anchor="middle" fill="#1E3A8A" font-size="10" font-weight="bold">2. 驗票亭</text>
+
+                  <!-- 3. 第1/2/3辦公室展示區 -->
+                  <circle cx="462" cy="72" r="6" fill="#F97316" stroke="#FFFFFF" stroke-width="2"/>
+                  <rect x="285" y="42" width="155" height="44" rx="6" fill="#DBEAFE" stroke="#60A5FA"/>
+                  <text x="362" y="59" text-anchor="middle" fill="#1E3A8A" font-size="10" font-weight="bold">3. 第1/2/3辦公室展示區</text>
+                  <text x="362" y="75" text-anchor="middle" fill="#2563EB" font-size="9.5" font-weight="bold">(含 TINA 廚房休憩區)</text>
+
+                  <!-- 4. 砂濾池管制區 -->
+                  <circle cx="535" cy="120" r="6" fill="#DC2626" stroke="#FFFFFF" stroke-width="2"/>
+                  <rect x="498" y="132" width="92" height="22" rx="5" fill="#DBEAFE" stroke="#60A5FA"/>
+                  <text x="544" y="146" text-anchor="middle" fill="#1E3A8A" font-size="10" font-weight="bold">4. 砂濾池管制區</text>
+
+                  <!-- 5. 北管制門管制區 -->
+                  <circle cx="515" cy="15" r="6" fill="#DC2626" stroke="#FFFFFF" stroke-width="2"/>
+                  <rect x="525" y="6" width="68" height="28" rx="5" fill="#DBEAFE" stroke="#60A5FA"/>
+                  <text x="559" y="18" text-anchor="middle" fill="#1E3A8A" font-size="9.5" font-weight="bold">5. 北管制門</text>
+                  <text x="559" y="29" text-anchor="middle" fill="#1E3A8A" font-size="9.5" font-weight="bold">管制區</text>
+                </svg>
+              </div>
+            </div>
+          `;
+        }
+
+        // Food/Spot Highlights list
+        if (stop.highlights) {
+          extraHTML += `
+            <div class="mt-3.5 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              ${stop.highlights.map(h => `
+                <div class="bg-peach-100/60 border border-peach-200 rounded-2xl p-3 flex flex-col justify-between">
+                  <div>
+                    <div class="font-black text-sm text-wood-800">${h.name}</div>
+                    <p class="text-xs text-wood-700 mt-1">${h.note}</p>
+                  </div>
+                  ${h.link ? `
+                    <a href="${h.link}" target="_blank" rel="noopener" class="mt-2.5 inline-flex items-center justify-center gap-1 text-xs font-bold bg-peach-500 hover:bg-peach-600 text-white py-1.5 px-3 rounded-xl transition">
+                      <i class="fa-solid fa-location-dot"></i> 開啟冰沙店地圖
+                    </a>
+                  ` : ''}
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }
+
+        // Action Buttons Row (Address, Map, External Link, Booking Voucher)
+        let actions = [];
+        if (stop.mapQuery) {
+          actions.push(`
+            <a href="https://maps.google.com/?q=${encodeURIComponent(stop.mapQuery)}" target="_blank" rel="noopener"
+               class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-xl ${stop.isNight ? 'bg-white/15 hover:bg-white/25 text-amber-200' : 'bg-sage-100 hover:bg-sage-200 text-sage-800'} transition">
+              <i class="fa-solid fa-map-location-dot text-peach-500"></i> Google 地圖導航
+            </a>
+          `);
+        }
+        if (stop.linkUrl) {
+          actions.push(`
+            <a href="${stop.linkUrl}" target="_blank" rel="noopener"
+               class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white transition">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> ${stop.linkText}
+            </a>
+          `);
+        }
+        if (stop.showBookingBtn) {
+          actions.push(`
+            <button onclick="openBookingModal()"
+               class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-xl bg-peach-500 hover:bg-peach-600 text-white shadow-xs transition cursor-pointer">
+              <i class="fa-solid fa-ticket"></i> 查看核准編號與密碼
+            </button>
+          `);
+        }
+
+        return `
+          <div class="relative flex gap-3.5 sm:gap-5 card-enter" style="animation-delay: ${index * 60}ms">
+            <!-- Left Time & Node Column -->
+            <div class="flex flex-col items-center w-16 sm:w-20 shrink-0">
+              <div class="text-xs sm:text-sm font-black text-sage-700 bg-paper px-2 py-1 rounded-xl border border-sage-200 shadow-2xs text-center w-full">
+                ${stop.time}
+              </div>
+              <button onclick="toggleStop('${stop.id}')" title="點擊切換打卡完成狀態"
+                class="mt-2.5 w-11 h-11 rounded-2xl flex items-center justify-center text-xl shadow-sm border-2 transition-all duration-300 cursor-pointer
+                ${isDone ? 'bg-sage-600 border-sage-600 text-white scale-95' : 'bg-paper border-sage-300 hover:border-peach-400 hover:scale-105'}">
+                ${isDone ? '<i class="fa-solid fa-check text-base"></i>' : stop.icon}
+              </button>
+              ${!isLast ? '<div class="w-1 flex-1 my-1.5 timeline-line"></div>' : ''}
+            </div>
+
+            <!-- Right Content Card -->
+            <div class="flex-1 rounded-3xl p-4 sm:p-5 border shadow-xs transition-all duration-300 ${cardBg} ${isDone ? 'opacity-75' : ''}">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${stop.tagStyle}">${stop.tag}</span>
+                    ${isDone ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sage-200 text-sage-800">✓ 已打卡</span>' : ''}
+                  </div>
+                  <h3 class="text-base sm:text-lg font-black ${titleColor} ${isDone ? 'line-through decoration-2' : ''}">
+                    ${stop.title}
+                  </h3>
+                </div>
+
+                <button onclick="toggleStop('${stop.id}')"
+                  class="text-xs font-bold px-2.5 py-1 rounded-xl border transition cursor-pointer
+                  ${stop.isNight
+                    ? (isDone ? 'bg-amber-300 text-starlight-900 border-amber-300' : 'border-white/25 text-slate-200 hover:bg-white/10')
+                    : (isDone ? 'bg-sage-600 text-white border-sage-600' : 'border-sage-200 text-sage-600 hover:bg-sage-50')}">
+                  ${isDone ? '已完成' : '打卡'}
+                </button>
+              </div>
+
+              ${stop.address ? `
+                <div class="mt-1.5 text-xs font-bold ${stop.isNight ? 'text-indigo-200' : 'text-sage-600'} flex items-center gap-1.5">
+                  <i class="fa-solid fa-location-dot text-peach-500"></i>
+                  <span>${stop.address}</span>
+                </div>
+              ` : ''}
+
+              <p class="mt-2 text-xs sm:text-sm leading-relaxed ${descColor}">
+                ${stop.desc}
+              </p>
+
+              ${extraHTML}
+
+              ${stop.tips ? `
+                <div class="mt-3 text-xs rounded-xl px-3 py-2 flex items-start gap-2 ${stop.isNight ? 'bg-white/10 text-amber-100' : 'bg-amber-50 text-amber-900 border border-amber-200/70'}">
+                  <i class="fa-solid fa-lightbulb text-amber-400 mt-0.5"></i>
+                  <span>${stop.tips}</span>
+                </div>
+              ` : ''}
+
+              ${actions.length > 0 ? `
+                <div class="mt-3.5 pt-3 border-t ${stop.isNight ? 'border-white/15' : 'border-sage-100'} flex flex-wrap gap-2">
+                  ${actions.join('')}
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Toggle Stop Completion
+    function toggleStop(stopId) {
+      if (completedStops.includes(stopId)) {
+        completedStops = completedStops.filter(id => id !== stopId);
+      } else {
+        completedStops.push(stopId);
+        showToast('太棒了！已為您記錄這站行程打卡 ✨');
+      }
+      localStorage.setItem('lalashan_completed_stops', JSON.stringify(completedStops));
+      renderTimeline(currentDay);
+      updateProgress();
+    }
+
+    // Update Global Progress Bar
+    function updateProgress() {
+      const totalStops = Object.values(itineraryData).reduce((acc, d) => acc + d.stops.length, 0);
+      const doneCount = completedStops.length;
+      const pct = Math.round((doneCount / totalStops) * 100);
+      document.getElementById('progress-text').textContent = `${doneCount} / ${totalStops} 站`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    // Copy Text Helper (Uses document.execCommand('copy') for iframe compatibility)
+    function copyText(text, label) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(`已複製${label}：${text}`);
+      } catch (err) {
+        showToast('複製失敗，請手動選取文字');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Toast Notification
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    // Modal Controls
+    function openBookingModal() {
+      const modal = document.getElementById('booking-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closeBookingModal() {
+      const modal = document.getElementById('booking-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openLinksModal() {
+      const modal = document.getElementById('links-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closeLinksModal() {
+      const modal = document.getElementById('links-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openPackingModal() {
+      renderPackingList();
+      const modal = document.getElementById('packing-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closePackingModal() {
+      const modal = document.getElementById('packing-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Packing List Functions
+    function getMergedPackingCategories() {
+      return defaultPackingCategories.map(cat => {
+        const extras = customPackItems.filter(item => item.catId === cat.id);
+        return {
+          ...cat,
+          items: [...cat.items, ...extras]
+        };
+      });
+    }
+
+    function renderPackingList() {
+      const categories = getMergedPackingCategories();
+      const container = document.getElementById('packing-list-container');
+
+      let totalCount = 0;
+      let checkedCount = 0;
+
+      container.innerHTML = categories.map(cat => {
+        const catChecked = cat.items.filter(i => checkedPackIds.includes(i.id)).length;
+        totalCount += cat.items.length;
+        checkedCount += catChecked;
+
+        return `
+          <div class="bg-cream rounded-2xl p-4 border border-sage-200/90">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2">
+                <h4 class="font-black text-sm sm:text-base text-sage-900">${cat.title}</h4>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${cat.badgeClass}">${cat.badge}</span>
+              </div>
+              <span class="text-xs font-bold text-sage-600">${catChecked} / ${cat.items.length}</span>
+            </div>
+
+            <div class="space-y-2">
+              ${cat.items.map(item => {
+                const isChecked = checkedPackIds.includes(item.id);
+                return `
+                  <div class="flex items-center justify-between gap-2 bg-paper hover:bg-sage-50/80 px-3 py-2.5 rounded-xl border ${isChecked ? 'border-sage-200 opacity-70' : 'border-sage-200/70'} transition">
+                    <label class="flex items-start gap-2.5 cursor-pointer flex-1 select-none">
+                      <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="togglePackItem('${item.id}')"
+                             class="mt-0.5 w-4 h-4 accent-sage-600 rounded cursor-pointer shrink-0">
+                      <span class="text-xs sm:text-sm leading-snug ${isChecked ? 'line-through text-sage-500' : 'text-sage-800 font-medium'}">
+                        ${item.text}
+                      </span>
+                    </label>
+                    ${item.isCustom ? `
+                      <button onclick="deleteCustomPackItem('${item.id}')" title="刪除此自訂項目" class="text-xs text-sage-400 hover:text-peach-600 px-1.5 py-0.5 cursor-pointer">
+                        <i class="fa-solid fa-trash-can"></i>
+                      </button>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Update badges & progress bar
+      const pct = totalCount === 0 ? 0 : Math.round((checkedCount / totalCount) * 100);
+      document.getElementById('header-pack-badge').textContent = `${checkedCount}/${totalCount}`;
+      document.getElementById('modal-pack-progress-text').textContent = `${checkedCount} / ${totalCount} 項已準備 (${pct}%)`;
+      document.getElementById('modal-pack-progress-bar').style.width = `${pct}%`;
+    }
+
+    function togglePackItem(itemId) {
+      if (checkedPackIds.includes(itemId)) {
+        checkedPackIds = checkedPackIds.filter(id => id !== itemId);
+      } else {
+        checkedPackIds.push(itemId);
+      }
+      localStorage.setItem('lalashan_checked_pack', JSON.stringify(checkedPackIds));
+      renderPackingList();
+    }
+
+    function addCustomPackItem() {
+      const input = document.getElementById('custom-pack-input');
+      const catSelect = document.getElementById('custom-pack-cat');
+      const text = input.value.trim();
+      if (!text) {
+        showToast('請先輸入要新增的行李物品名稱！');
+        return;
+      }
+      const newItem = {
+        id: 'custom-' + Date.now(),
+        catId: catSelect.value,
+        text: text,
+        isCustom: true
+      };
+      customPackItems.push(newItem);
+      localStorage.setItem('lalashan_custom_pack', JSON.stringify(customPackItems));
+      input.value = '';
+      renderPackingList();
+      showToast(`已新增至行李清單：${text}`);
+    }
+
+    function deleteCustomPackItem(itemId) {
+      customPackItems = customPackItems.filter(i => i.id !== itemId);
+      checkedPackIds = checkedPackIds.filter(id => id !== itemId);
+      localStorage.setItem('lalashan_custom_pack', JSON.stringify(customPackItems));
+      localStorage.setItem('lalashan_checked_pack', JSON.stringify(checkedPackIds));
+      renderPackingList();
+      showToast('已移除自訂行李項目');
+    }
+
+    function resetPackingList() {
+      checkedPackIds = [];
+      localStorage.setItem('lalashan_checked_pack', JSON.stringify(checkedPackIds));
+      renderPackingList();
+      showToast('已重置所有行李勾選狀態');
+    }
+
+    // Close modals when clicking backdrop
+    document.getElementById('booking-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'booking-modal') closeBookingModal();
+    });
+    document.getElementById('links-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'links-modal') closeLinksModal();
+    });
+    document.getElementById('packing-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'packing-modal') closePackingModal();
+    });
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
